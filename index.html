@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3498db">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="瓜家轉盤">
+    <title>瓜家海星壓力來源</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="wheel-box">
+        <div class="pointer"></div>
+        <canvas id="wheelCanvas" width="400" height="400"></canvas>
+        <button id="spinBtn">旋轉！</button>
+    </div>
+
+    <div class="controls">
+        <h2>新增轉盤項目</h2>
+        <p class="hint">項目將自動儲存在您的瀏覽器中</p>
+        <div class="input-group">
+            <input type="text" id="itemInput" placeholder="輸入項目名稱...">
+            <button id="addBtn">新增</button>
+        </div>
+        <ul id="itemList">
+            </ul>
+        <button id="clearAllBtn" class="clear-all-btn">清空所有項目</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('Service Worker 已註冊'))
+        .catch(err => console.log('註冊失敗', err));
+    });
+  }
+</script>
+</body>
+</html>
